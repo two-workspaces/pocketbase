@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/pocketbase-backend?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=pocketbase-backend)
 
-[PocketBase](https://pocketbase.io/) is an open-source backend in a single Go binary: an embedded SQLite database with realtime subscriptions, a REST API, user authentication (password, one-time codes, OAuth2, MFA), file storage and an admin dashboard. Point your web or mobile app at it with the JavaScript or Dart SDK and skip writing a backend. This template runs PocketBase 0.42.3 with its data on a Railway volume and creates your superuser on first boot.
+[PocketBase](https://pocketbase.io/) is an open-source backend in a single Go binary: an embedded SQLite database with realtime subscriptions, a REST API, user authentication (password, one-time codes, OAuth2, MFA), file storage and an admin dashboard. Point your web or mobile app at it with the JavaScript or Dart SDK and skip writing a backend. This template runs PocketBase 0.43.1 with its data on a Railway volume and creates your superuser on first boot.
 
 ## About Hosting PocketBase
 
@@ -55,7 +55,7 @@ const pb = new PocketBase('https://<your domain>')
 
 **Back up.** Use Settings, Backups in the dashboard (to the volume or to S3-compatible storage), or Railway's volume backups.
 
-**Upgrading.** Bump `PB_VERSION` and `PB_SHA256` (from that release's `checksums.txt`) in the Dockerfile of your fork and redeploy. Read the [changelog](https://ganigeorgiev.com/pocketbase/pocketbase) first; PocketBase is pre-1.0 and some releases change the API. Since 0.42.0, a request with an expired or unknown `Authorization` token gets a 401 instead of being treated as a guest, so clear stale tokens in your client (`pb.authStore.clear()`) rather than relying on the old fallback.
+**Upgrading.** Bump `PB_VERSION` and `PB_SHA256` (from that release's `checksums.txt`) in the Dockerfile of your fork and redeploy. Read the [changelog](https://ganigeorgiev.com/pocketbase/pocketbase) first; PocketBase is pre-1.0 and some releases change the API. Since 0.42.0, a request with an expired or unknown `Authorization` token gets a 401 instead of being treated as a guest, so clear stale tokens in your client (`pb.authStore.clear()`) rather than relying on the old fallback. Since 0.43.0, hook events no longer carry their own context: if your `pb_hooks` read `e.context`, use the app's context instead (`e.app.context()`).
 
 ## Why Deploy PocketBase on Railway?
 

@@ -1,12 +1,12 @@
 # PocketBase from the official release zip. pb_migrations/ and pb_hooks/ are
 # baked into the image: drop your own JS migrations and hooks in there in a fork.
-FROM alpine:3.24
+FROM alpine:3.25
 # PocketBase moved off GitHub in Oct 2026 (pocketbase/pocketbase#7872); releases
 # are only published at ganigeorgiev.com/pocketbase now. Bump both together:
 # the checksum is from that release's checksums.txt.
 # upgrade: bugstage ganigeorgiev.com/pocketbase/pocketbase
-ARG PB_VERSION=0.42.3
-ARG PB_SHA256=89b1ded352404c648dd92c2d884fc8ff7858138697cb1ccb52722ccaa0bbd2a9
+ARG PB_VERSION=0.43.1
+ARG PB_SHA256=1e36956cd0bffa047fc62974cb42d190964eb33658952c9dbf9bd3aa3d5b3d2f
 RUN apk add --no-cache ca-certificates \
  && wget -qO /tmp/pb.zip https://ganigeorgiev.com/meta/pocketbase/pocketbase/download/v${PB_VERSION}/pocketbase_${PB_VERSION}_linux_amd64.zip \
  && echo "${PB_SHA256}  /tmp/pb.zip" | sha256sum -c - \

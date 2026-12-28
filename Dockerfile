@@ -5,8 +5,8 @@ FROM alpine:3.25
 # are only published at ganigeorgiev.com/pocketbase now. Bump both together:
 # the checksum is from that release's checksums.txt.
 # upgrade: bugstage ganigeorgiev.com/pocketbase/pocketbase
-ARG PB_VERSION=0.43.1
-ARG PB_SHA256=1e36956cd0bffa047fc62974cb42d190964eb33658952c9dbf9bd3aa3d5b3d2f
+ARG PB_VERSION=0.43.3
+ARG PB_SHA256=9e34bd66faa6fbb972d17964f980a47947c1f1e8175edaecc9ad02845f07f607
 RUN apk add --no-cache ca-certificates \
  && wget -qO /tmp/pb.zip https://ganigeorgiev.com/meta/pocketbase/pocketbase/download/v${PB_VERSION}/pocketbase_${PB_VERSION}_linux_amd64.zip \
  && echo "${PB_SHA256}  /tmp/pb.zip" | sha256sum -c - \
